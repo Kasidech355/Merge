@@ -1,3 +1,4 @@
+# เปลี่ยนข้อความในฟอร์เป็นภาษาไทย
 <template>
   <div class="q-pa-md" style="max-width: 400px">
     <q-form
@@ -8,10 +9,12 @@
       <q-input
         filled
         v-model="name"
+
         label="Your name *"
         hint="Name and surname"
         lazy-rules
         :rules="[ val => val && val.length > 0 || 'Please type something']"
+
       />
       <q-input
         filled
@@ -20,6 +23,7 @@
         label="อายุ *"
         lazy-rules
         :rules="[
+
           val => val !== null && val !== '' || 'กรุณาพิมพ์อายุของคุณ',
           val => val > 0 && val < 100 || 'การุณาใส่อายุที่ถูกต้อง'
         ]"
@@ -28,6 +32,7 @@
       <div>
         <q-btn label="ยืนยัน" type="submit" color="primary"/>
         <q-btn label="เริิ่มใหม่" type="reset" color="primary" flat class="q-ml-sm" />
+
       </div>
     </q-form>
   </div>
@@ -54,7 +59,7 @@ export default {
             color: 'red-5',
             textColor: 'white',
             icon: 'warning',
-            message: 'You need to accept the license and terms first'
+            message: 'คุณจำเป็นต้องยอมรับ'
           })
         }
         else {
@@ -62,7 +67,7 @@ export default {
             color: 'green-4',
             textColor: 'white',
             icon: 'cloud_done',
-            message: 'Submitted'
+            message: 'ข้อมูลได้รับการยืนยัน'
           })
         }
       },
